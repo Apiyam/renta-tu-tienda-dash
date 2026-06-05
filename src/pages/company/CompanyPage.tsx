@@ -64,7 +64,7 @@ export default function CompanyPage(props: CompanyPageProps) {
             
           }}
         >
-          <CompanyWidget company={company} />
+          <CompanyWidget />
           <CompanyResume company={company} />
          
           </Stack>

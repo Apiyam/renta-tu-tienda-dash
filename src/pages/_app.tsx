@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ComponentType } from 'react';
 
 import type { AppProps } from "next/app";
 import { AppProvider } from '../AppContext';
@@ -11,7 +11,7 @@ import '../App.css';
 import { ClerkProvider, SignedIn, SignedOut } from '@clerk/nextjs';
 import RedirectionToLogin from './clientes/components/RedirectionToLogin';
 import { esES } from '@clerk/localizations';
-import { query, queryOne } from './api/supabase';
+import { query, queryOne } from 'lib/supabase';
 import FullLoad from 'components/commons/FullLoad';
 import LandingPage from 'pages/landing/LandingPage';
 import { DEFAULT_CONFIG } from 'components/commons/constants';
@@ -472,15 +472,20 @@ const companyData = {
 
 
 const clerkPublishableKey = "pk_test_Z2VuZXJvdXMtYXBoaWQtOTMuY2xlcmsuYWNjb3VudHMuZGV2JA";
+const ClerkProviderCompat = ClerkProvider as unknown as ComponentType<{
+  publishableKey: string;
+  localization?: typeof esES;
+  children?: React.ReactNode;
+}>;
 
 function SagaApp({ Component, pageProps, router }: AppProps) {
   const renderAdminApp = () => (
-    <ClerkProvider publishableKey={clerkPublishableKey!} localization={esES}>
+    <ClerkProviderCompat publishableKey={clerkPublishableKey!} localization={esES}>
       <CssVarsProvider disableTransitionOnChange defaultColorScheme="light" modeStorageKey="">
         <CssBaseline />
           <Component {...pageProps} />
       </CssVarsProvider>
-    </ClerkProvider>
+    </ClerkProviderCompat>
   );
   
   const renderNoCompany = () => (
@@ -520,9 +525,11 @@ function SagaApp({ Component, pageProps, router }: AppProps) {
         const services = await query("service", "business_id", business.id);
         const locations = await query("location", "business_id", business.id);
         const slides = await query("slide", "business_id", business.id);
-        const socials = await query("social", "business_id", business.id);
+        const socialRows = await query("social", "business_id", business.id);
+        const socialRecord =
+          Array.isArray(socialRows) && socialRows.length > 0 ? socialRows[0] : socialRows ?? {};
         const config = business.config || DEFAULT_CONFIG;
-        setCompanyInfo({...business, metrics: metrics || [], hours: hours || [], services: services || [], locations: locations || [], slides: slides || [], socials: socials || [], config: config || DEFAULT_CONFIG  });
+        setCompanyInfo({...business, metrics: metrics || [], hours: hours || [], services: services || [], locations: locations || [], slides: slides || [], socials: socialRecord, config: config || DEFAULT_CONFIG  });
         
         setIsLoading(false);
       }

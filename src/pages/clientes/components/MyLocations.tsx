@@ -28,7 +28,7 @@ import { CircularProgress, Sheet, Snackbar, Table } from '@mui/joy';
 import ProductForm from './ProductForm';
 import { convertToFormatMoney } from 'utils/Utils';
 import ConfirmationDialog from './ConfirmationDialog';
-import { deleteOne } from 'pages/api/supabase';
+import { deleteOne } from 'lib/supabase';
 import LocationForm from './LocationForm';
 
 export default function MyLocations() {

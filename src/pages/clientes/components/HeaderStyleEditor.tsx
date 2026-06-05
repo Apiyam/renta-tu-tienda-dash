@@ -13,7 +13,7 @@ import Typography from '@mui/joy/Typography';
 import AddRounded from '@mui/icons-material/AddRounded';
 import DeleteOutline from '@mui/icons-material/DeleteOutline';
 import ImageOutlined from '@mui/icons-material/ImageOutlined';
-import { uploadFile } from 'pages/api/fileServer';
+import { uploadFile } from 'lib/uploadFile';
 import type { IConfig, IHeaderConfig, HeaderType } from 'types/types';
 import {
     DEFAULT_HEADER,

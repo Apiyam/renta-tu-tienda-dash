@@ -28,12 +28,20 @@ import { CircularProgress, Sheet, Snackbar, Table } from '@mui/joy';
 import ProductForm from './ProductForm';
 import { convertToFormatMoney } from 'utils/Utils';
 import ConfirmationDialog from './ConfirmationDialog';
-import { deleteOne } from 'pages/api/supabase';
+import { deleteOne } from 'lib/supabase';
 import LocationForm from './LocationForm';
 
 export default function MyLeadContacts() {
+  type LeadContact = {
+    id: number;
+    name: string;
+    street: string;
+    phone: string;
+    email: string;
+    website: string;
+  };
   const [openModal, setOpenModal] = useState(false);
-  const [contacts, setContacts] = useState([]);
+  const [contacts, setContacts] = useState<LeadContact[]>([]);
   return (
   <Stack spacing={2}>
 

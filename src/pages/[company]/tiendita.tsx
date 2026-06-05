@@ -12,7 +12,7 @@ import Stack from "@mui/joy/Stack";
 import Typography from "@mui/joy/Typography";
 import AspectRatio from "@mui/joy/AspectRatio";
 
-import { supabase } from "pages/api/supabase";
+import { supabase } from "lib/supabase";
 import type { ICategory, ICompany, IService, ISubcategory } from "types/interfaces";
 import { convertToFormatMoney } from "utils/Utils";
 import { stripHtmlToText } from "utils/descriptionHtml";

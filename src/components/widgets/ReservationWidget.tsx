@@ -76,7 +76,7 @@ export default function ReservationWidget({trip}: any) {
 
         <CardActions sx={{ gridColumn: '1/-1' }}>
 
-          {bookingData.seats > 0 && bookingData.phone!='' ? <Link href={url}>
+          {(bookingData.seats ?? 0) > 0 && bookingData.phone!='' ? <Link href={url}>
               <Button  variant="solid" color="primary">
                 <BusAlertSharp /> &nbsp;
                 Continuar con la selección

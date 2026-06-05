@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useUser } from "@clerk/nextjs";
 import { useEffect } from "react";
-import { deleteOne, insertAndReturn, query, queryOne, updateOne } from "pages/api/supabase";
+import { deleteOne, insertAndReturn, query, queryOne, updateOne } from "lib/supabase";
 import { slugify } from "utils/slug";
 import { seedCheckoutDefaults } from "utils/seedCheckoutDefaults";
 import { ICompany, IImage, IService } from "types/interfaces";

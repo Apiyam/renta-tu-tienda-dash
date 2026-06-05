@@ -11,8 +11,15 @@ import { Email, ShareRounded, WhatsApp } from '@mui/icons-material';
 import SocialNetworkButton from 'components/commons/SocialNetworkButton';
 import { useAppContext } from 'AppContext';
 import { ShareThis } from 'components/commons/ShareThis';
+import type { ISocial } from 'types/types';
+
+function primarySocial(socials: ISocial | ISocial[]): ISocial | undefined {
+  return Array.isArray(socials) ? socials[0] : socials;
+}
+
 export default function CompanyWidget() {
     const { companyData } = useAppContext();
+    const social = companyData.socials ? primarySocial(companyData.socials) : undefined;
 
     return (
         <Box
@@ -119,25 +126,25 @@ export default function CompanyWidget() {
                             width: '100%'
                         }}>
                             {
-                               companyData.socials[0]?.fb && <SocialNetworkButton href={companyData.socials[0]?.fb} type="fb" />        
+                               social?.fb && <SocialNetworkButton href={social.fb} type="fb" />        
                             }
                             {
-                                companyData.socials[0]?.ig && <SocialNetworkButton href={companyData.socials[0]?.ig} type="ig" />
+                                social?.ig && <SocialNetworkButton href={social.ig} type="ig" />
                             }
                             {
-                                companyData.socials[0]?.lk && <SocialNetworkButton href={companyData.socials[0]?.lk} type="lk" />
+                                social?.lk && <SocialNetworkButton href={social.lk} type="lk" />
                             }
                             {
-                                companyData.socials[0]?.yt && <SocialNetworkButton href={companyData.socials[0]?.yt} type="yt" />
+                                social?.yt && <SocialNetworkButton href={social.yt} type="yt" />
                             }
                             {
-                                companyData.socials[0]?.tt && <SocialNetworkButton href={companyData.socials[0]?.tt} type="tt" />
+                                social?.tt && <SocialNetworkButton href={social.tt} type="tt" />
                             }
                             {
                                 companyData.website && <SocialNetworkButton href={companyData.website} type="web" />
                             }
                             {
-                                companyData.socials[0]?.other && <SocialNetworkButton href={companyData.socials[0]?.other} type="other" />
+                                social?.other && <SocialNetworkButton href={social.other} type="other" />
                             }
                         </Box>
                     </Box>

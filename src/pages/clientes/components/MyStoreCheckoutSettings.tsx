@@ -22,7 +22,7 @@ import {
     PaymentOutlined,
 } from '@mui/icons-material';
 import { useBusiness } from 'hooks/useBusiness';
-import { insertAndReturn, updateOne, deleteOne } from 'pages/api/supabase';
+import { insertAndReturn, updateOne, deleteOne } from 'lib/supabase';
 import { IPaymentMethod, IShippingMethod, PaymentMethodType } from 'types/interfaces';
 import { PAYMENT_METHOD_OPTIONS } from 'utils/checkoutConstants';
 import { ensureCheckoutDefaults } from 'utils/seedCheckoutDefaults';

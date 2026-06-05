@@ -38,8 +38,7 @@ const trips = [
     },
 ]
 
-export default function CompanyTripsWidget(props: { company: ICompany }  ) {
-    const { company } = props;
+export default function CompanyTripsWidget(_props: { company?: Partial<ICompany> }) {
     return (
         <Box
             sx={{

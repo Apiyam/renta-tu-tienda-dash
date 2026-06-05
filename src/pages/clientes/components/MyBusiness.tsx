@@ -25,7 +25,7 @@ import { ISocial } from 'types/types';
 import Tiktok from 'components/commons/Tiktok';
 import HourSelector from './HourSelector';
 import { CircularProgress, Snackbar } from '@mui/joy';
-import { uploadFile } from 'pages/api/fileServer';
+import { uploadFile } from 'lib/uploadFile';
 import MetricsBusiness from './MetricsBusiness';
 import { DEFAULT_COMPANY } from 'components/commons/constants';
 import { isValidSlug, slugify } from 'utils/slug';

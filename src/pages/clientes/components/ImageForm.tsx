@@ -11,9 +11,9 @@ import {
     IconButton
 } from '@mui/joy';
 import { IImage } from '../../../types/interfaces';
-import { uploadFile } from 'pages/api/fileServer';
+import { uploadFile } from 'lib/uploadFile';
 import { useBusiness } from 'hooks/useBusiness';
-import { insertAndReturn } from 'pages/api/supabase';
+import { insertAndReturn } from 'lib/supabase';
 import Dropzone from 'react-dropzone';
 import { DeleteRounded } from '@mui/icons-material';
 

@@ -20,7 +20,7 @@ import { AddRounded, DeleteRounded, EditRounded } from "@mui/icons-material";
 import { useBusiness } from "hooks/useBusiness";
 import LoadingInformation from "./LoadingInformation";
 import ConfirmationDialog from "./ConfirmationDialog";
-import { deleteOne, insertAndReturn, query, updateOne } from "pages/api/supabase";
+import { deleteOne, insertAndReturn, query, updateOne } from "lib/supabase";
 import type { ICategory, ISubcategory } from "types/interfaces";
 
 const slugify = (s: string) =>

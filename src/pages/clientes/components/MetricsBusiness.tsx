@@ -8,7 +8,7 @@ import {
 } from '@mui/joy';
 import { IMetric } from 'types/types';
 import { useBusiness } from 'hooks/useBusiness';
-import { insertAndReturn, updateOne } from 'pages/api/supabase';
+import { insertAndReturn, updateOne } from 'lib/supabase';
 
 const defaultMetrics: IMetric[] = [
   {  metric: '', description: '', business_id: 0, id: 0 },

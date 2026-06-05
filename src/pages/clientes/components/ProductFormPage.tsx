@@ -4,7 +4,7 @@ import { Box, Button, Snackbar, Stack, Typography } from '@mui/joy';
 import ArrowBack from '@mui/icons-material/ArrowBack';
 import CheckCircle from '@mui/icons-material/CheckCircle';
 import { useBusiness } from 'hooks/useBusiness';
-import { queryOne } from 'pages/api/supabase';
+import { queryOne } from 'lib/supabase';
 import { IService } from 'types/interfaces';
 import { PRODUCTS_LIST_PATH } from 'utils/productFormRoutes';
 import LoadingInformation from './LoadingInformation';

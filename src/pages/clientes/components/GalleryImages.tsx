@@ -30,7 +30,7 @@ import { convertToFormatMoney } from 'utils/Utils';
 import ImageForm from './ImageForm';
 import { ImageList, ImageListItem } from '@mui/material';
 import ConfirmationDialog from './ConfirmationDialog';
-import { deleteOne } from 'pages/api/supabase';
+import { deleteOne } from 'lib/supabase';
 
 export default function GalleryImages() {
   const { business, images: imagesBusiness, fetchImages } = useBusiness();

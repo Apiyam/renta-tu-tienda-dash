@@ -63,7 +63,7 @@ export default function SeatTripSelector({ onSelectSeat }: { onSelectSeat: (seat
   }, [selectedSeats])
 
   const addSeatCallback = ({ row, number, id }: { row: any, number: any, id: any }, addCb: any) => {
-    if (selectedSeats >= bookingData.seats) {
+    if (selectedSeats >= (bookingData.seats ?? 0)) {
       setShowMaxSeatsError(true)
       return
     }

@@ -18,7 +18,7 @@ import DeleteRounded from '@mui/icons-material/DeleteRounded';
 import SearchRounded from '@mui/icons-material/SearchRounded';
 import Visibility from '@mui/icons-material/Visibility';
 import { useBusiness } from 'hooks/useBusiness';
-import { deleteOne, query, updateOne } from 'pages/api/supabase';
+import { deleteOne, query, updateOne } from 'lib/supabase';
 import { ISale } from 'types/interfaces';
 import { convertToFormatMoney } from 'utils/Utils';
 import {

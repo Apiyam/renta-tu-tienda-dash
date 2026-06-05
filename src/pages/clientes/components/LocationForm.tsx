@@ -18,9 +18,9 @@ import {
     Textarea
 } from '@mui/joy';
 import { IService } from '../../../types/interfaces';
-import { uploadFile } from 'pages/api/fileServer';
+import { uploadFile } from 'lib/uploadFile';
 import { useBusiness } from 'hooks/useBusiness';
-import { insertAndReturn, updateOne } from 'pages/api/supabase';
+import { insertAndReturn, updateOne } from 'lib/supabase';
 import { ArrowRight, LightbulbCircleOutlined, QuestionAnswerOutlined } from '@mui/icons-material';
 import LoadingInformation from './LoadingInformation';
 import { ILocation } from 'types/types';

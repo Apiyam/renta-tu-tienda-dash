@@ -19,7 +19,7 @@ import EmailOutlined from '@mui/icons-material/EmailOutlined';
 import HelpOutline from '@mui/icons-material/HelpOutline';
 import WhatsApp from '@mui/icons-material/WhatsApp';
 import { useBusiness } from 'hooks/useBusiness';
-import { query } from 'pages/api/supabase';
+import { query } from 'lib/supabase';
 import {
     SUPPORT_EMAIL,
     SUPPORT_WHATSAPP,

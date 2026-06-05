@@ -20,7 +20,7 @@ import {
 } from '@mui/joy';
 import WhatsApp from '@mui/icons-material/WhatsApp';
 import Close from '@mui/icons-material/Close';
-import { insertAndReturn, query, updateOne } from 'pages/api/supabase';
+import { insertAndReturn, query, updateOne } from 'lib/supabase';
 import type { ISale, ISaleComment, ISaleItem } from 'types/interfaces';
 import { convertToFormatMoney } from 'utils/Utils';
 import {

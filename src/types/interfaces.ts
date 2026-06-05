@@ -1,4 +1,4 @@
-import { ILocation, ISocial, IConfig, IHour, IMetric } from "./types"
+import { ILocation, ISocial, IConfig, IHour, IMetric, IBusinessHours } from "./types"
 
 export interface ICompany {
     "id": number,
@@ -19,16 +19,16 @@ export interface ICompany {
 }
 
 export interface ITrip {
-    "id": number,
-    "title": string,
-    "category": string,
-    "image": string,
-    "url": string | undefined,
-    "company": string | undefined,
-    "liked": boolean | undefined,
-    "rareFind": boolean | undefined,
-    "almostSold": boolean | false,
-    "companyName": string | ""
+    id: number;
+    title: string;
+    category: string;
+    image: string;
+    companyName?: string;
+    url?: string;
+    company?: string;
+    liked?: boolean;
+    rareFind?: boolean;
+    almostSold?: boolean;
 }
 
 export type PaymentMethodType =
@@ -159,10 +159,10 @@ export interface CompanyData {
     website: string,
     email: string,
     contact: string,
-    socials: ISocial,
+    socials: ISocial | ISocial[],
     services: IService[],
     locations: ILocation[],
-    hours: IHour[],
+    hours: IBusinessHours[] | IHour[],
     metrics: IMetric[],
     slides: IImage[],
     config: IConfig

@@ -28,7 +28,7 @@ import { CircularProgress, Sheet, Snackbar, Table } from '@mui/joy';
 import ProductForm from './ProductForm';
 import { convertToFormatMoney } from 'utils/Utils';
 import ConfirmationDialog from './ConfirmationDialog';
-import { deleteOne } from 'pages/api/supabase';
+import { deleteOne } from 'lib/supabase';
 import LocationForm from './LocationForm';
 import PersonalizedForm from './PersonalizedForm';
 
@@ -40,7 +40,7 @@ export default function MyForms() {
   const [openModal, setOpenModal] = useState(false);
   const [locationToEdit, setLocationToEdit] = useState<ILocation | null>(null);
   const [openConfirmationDialog, setOpenConfirmationDialog] = useState(false);
-  const [formToDelete, setFormToDelete] = useState(null);
+  const [formToDelete, setFormToDelete] = useState<{ id: number } | null>(null);
 
   const [locationsBusiness, setLocationsBusiness] = useState<ILocation[]>([]);
 
@@ -62,7 +62,7 @@ export default function MyForms() {
   }
 
 
-  const confirmDelete = (form) => {
+  const confirmDelete = (form: { id: number }) => {
     setFormToDelete(form);
     setOpenConfirmationDialog(true);
   }

@@ -21,7 +21,7 @@ import { ITrip } from 'types/interfaces';
 export default function TripWidget(props: ITrip) {
   const { category, title, rareFind = false, liked = false, image, almostSold = false, id, companyName   } = props;
   const [isLiked, setIsLiked] = React.useState(liked);
-  const url = `/${convertToFriendlyUrl(companyName)}/${convertToFriendlyUrl(title)}/`;
+  const url = `/${convertToFriendlyUrl(companyName ?? '')}/${convertToFriendlyUrl(title)}/`;
   return (
     <Card
       variant="outlined"

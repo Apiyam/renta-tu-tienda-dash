@@ -25,7 +25,7 @@ import { convertToFormatMoney } from 'utils/Utils';
 import ConfirmationDialog from './ConfirmationDialog';
 import TablePagination, { DEFAULT_PAGE_SIZE } from './TablePagination';
 import { clampPage, paginateSlice } from 'utils/tablePagination';
-import { deleteOne, query } from 'pages/api/supabase';
+import { deleteOne, query } from 'lib/supabase';
 import { useIsMobileProductForm } from 'hooks/useIsMobileProductForm';
 import { productEditPath, productNewPath } from 'utils/productFormRoutes';
 

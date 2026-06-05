@@ -1,6 +1,6 @@
 import { IPaymentMethod, IShippingMethod } from 'types/interfaces';
 import { PAYMENT_METHOD_OPTIONS, DEFAULT_SHIPPING_METHOD } from 'utils/checkoutConstants';
-import { insertAndReturn, query } from 'pages/api/supabase';
+import { insertAndReturn, query } from 'lib/supabase';
 
 export async function seedCheckoutDefaults(businessId: number) {
     const existing = await query('business_payment_method', 'business_id', businessId);

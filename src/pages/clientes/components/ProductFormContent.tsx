@@ -17,9 +17,9 @@ import {
 } from '@mui/joy';
 import { AutoAwesome, LightbulbCircleOutlined } from '@mui/icons-material';
 import { ICategory, IService, ISubcategory } from '../../../types/interfaces';
-import { uploadFile } from 'pages/api/fileServer';
+import { uploadFile } from 'lib/uploadFile';
 import { useBusiness } from 'hooks/useBusiness';
-import { insertAndReturn, query, updateOne } from 'pages/api/supabase';
+import { insertAndReturn, query, updateOne } from 'lib/supabase';
 import LoadingInformation from './LoadingInformation';
 import { applyProductImages, getProductImages } from 'utils/productImages';
 import { applyProductFeatured, isProductFeatured } from 'utils/productMetadata';
@@ -295,8 +295,6 @@ export default function ProductFormContent({
         );
     }
 
-    const rowDir = isPage ? 'column' : { xs: 'column', sm: 'row' };
-
     return (
         <Stack spacing={isPage ? 2.5 : 2}>
             <Section title="Tipo y categoría" page={isPage}>
@@ -317,7 +315,10 @@ export default function ProductFormContent({
                     </Select>
                 </FormControl>
 
-                <Stack direction={rowDir} spacing={2}>
+                <Stack
+                    spacing={2}
+                    sx={{ flexDirection: isPage ? 'column' : { xs: 'column', sm: 'row' } }}
+                >
                     <FormControl sx={{ flex: 1 }}>
                         <FormLabel>Categoría</FormLabel>
                         <Select

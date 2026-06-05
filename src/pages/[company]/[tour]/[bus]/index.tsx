@@ -262,20 +262,20 @@ const BusPage = () => {
         </tr>
         <tr>
           <td>Total</td>
-          <td>{formatCurrency(tripCost * bookingData.seats)}</td>
+          <td>{formatCurrency(tripCost * (bookingData.seats ?? 0))}</td>
         </tr>
         <tr>
           <td>Descuentos</td>
-          <td>{formatCurrency(bookingData.discount)}</td>
+          <td>{formatCurrency(bookingData.discount ?? 0)}</td>
         </tr>
         <tr>
           <td>Total a pagar</td>
-          <td>{formatCurrency(tripCost * bookingData.seats - bookingData.discount)}</td>
+          <td>{formatCurrency(tripCost * (bookingData.seats ?? 0) - (bookingData.discount ?? 0))}</td>
         </tr>
         </tbody>
           </Table>
           <Divider />
-          <Button onClick={handleCheckout} disabled={selectedSeats < bookingData.seats} sx={{ width: '100%' }}>Proceder a pago</Button>
+          <Button onClick={handleCheckout} disabled={selectedSeats < (bookingData.seats ?? 0)} sx={{ width: '100%' }}>Proceder a pago</Button>
 
       
 
