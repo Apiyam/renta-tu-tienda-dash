@@ -6,10 +6,10 @@ import Stack from '@mui/joy/Stack';
 
 import NavBar from '../../components/commons/NavBar';
 import HeadingText from '../../components/commons/HeadingText';
-import Search from './components/Search';
-import Filters from './components/Filters';
-import Pagination from './components/Pagination';
-import CompanyResume from './components/CompanyResume';
+import Search from 'components/company/Search';
+import Filters from 'components/company/Filters';
+import Pagination from 'components/company/Pagination';
+import CompanyResume from 'components/company/CompanyResume';
 import CompanyWidget from 'components/widgets/CompanyWidget';
 import TripWidget from '../../components/widgets/TripWidget';
 import { ICompany } from 'types/interfaces';

@@ -1,5 +1,5 @@
-import ApiyamCardLayout from './components/ApiyamLayout';
-import MyBusiness from './components/MyBusiness';
+import ApiyamCardLayout from 'components/clientes/ApiyamLayout';
+import MyBusiness from 'components/clientes/MyBusiness';
 
 export default function MyBusinessPage() {
     return (

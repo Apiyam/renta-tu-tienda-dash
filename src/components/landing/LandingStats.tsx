@@ -1,6 +1,6 @@
 import { Box, Divider, Sheet, Typography } from '@mui/joy';
-import { stats } from '../constants';
-import { landingColors, landingFonts } from '../theme';
+import { stats } from './constants';
+import { landingColors, landingFonts } from './theme';
 
 export function LandingStats() {
   return (

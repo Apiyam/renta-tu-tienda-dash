@@ -9,7 +9,7 @@ import { CompanyData } from 'types/interfaces';
 import { IConfig } from 'types/types';
 import '../App.css';
 import { ClerkProvider, SignedIn, SignedOut } from '@clerk/nextjs';
-import RedirectionToLogin from './clientes/components/RedirectionToLogin';
+import RedirectionToLogin from 'components/clientes/RedirectionToLogin';
 import { esES } from '@clerk/localizations';
 import { query, queryOne } from 'lib/supabase';
 import FullLoad from 'components/commons/FullLoad';

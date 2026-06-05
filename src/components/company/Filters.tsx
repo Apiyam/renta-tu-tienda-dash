@@ -10,7 +10,7 @@ import ModalClose from '@mui/joy/ModalClose';
 import Stack from '@mui/joy/Stack';
 import Slider, { sliderClasses } from '@mui/joy/Slider';
 import FilterAltOutlined from '@mui/icons-material/FilterAltOutlined';
-import StatesSelector from '../../../components/widgets/StatesSelectorWidget';
+import StatesSelector from 'components/widgets/StatesSelectorWidget';
 import OrderSelector from './OrderSelector';
 import Typography from '@mui/joy/Typography';
 

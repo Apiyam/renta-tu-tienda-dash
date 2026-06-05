@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import ArrowForward from '@mui/icons-material/ArrowForward';
 import { Box, Button, Sheet, Typography } from '@mui/joy';
-import { BRAND_NAME, ctaSection, landingPhotos } from '../constants';
-import { landingColors, landingFonts } from '../theme';
+import { BRAND_NAME, ctaSection, landingPhotos } from './constants';
+import { landingColors, landingFonts } from './theme';
 
 export function LandingCta() {
   return (

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import CheckCircleOutline from '@mui/icons-material/CheckCircleOutline';
 import { Box, Button, Card, CardContent, Chip, Grid, Sheet, Typography } from '@mui/joy';
-import { plans, pricingSection } from '../constants';
-import { landingColors, landingFonts } from '../theme';
+import { plans, pricingSection } from './constants';
+import { landingColors, landingFonts } from './theme';
 
 function formatMxn(value: number) {
   return `$${value.toLocaleString('es-MX')} MXN`;

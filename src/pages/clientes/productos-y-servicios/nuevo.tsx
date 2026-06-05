@@ -1,5 +1,5 @@
-import ApiyamCardLayout from '../components/ApiyamLayout';
-import ProductFormPage from '../components/ProductFormPage';
+import ApiyamCardLayout from 'components/clientes/ApiyamLayout';
+import ProductFormPage from 'components/clientes/ProductFormPage';
 
 export default function ProductNewPage() {
     return (

@@ -10,7 +10,7 @@ import {
     Box,
     IconButton
 } from '@mui/joy';
-import { IImage } from '../../../types/interfaces';
+import { IImage } from 'types/interfaces';
 import { uploadFile } from 'lib/uploadFile';
 import { useBusiness } from 'hooks/useBusiness';
 import { insertAndReturn } from 'lib/supabase';

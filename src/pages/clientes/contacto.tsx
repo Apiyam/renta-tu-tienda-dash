@@ -1,5 +1,5 @@
-import ApiyamCardLayout from './components/ApiyamLayout';
-import MyLeadContacts from './components/MyLeadContacts';
+import ApiyamCardLayout from 'components/clientes/ApiyamLayout';
+import MyLeadContacts from 'components/clientes/MyLeadContacts';
 
 export default function MyLeadContactsPage() {
     return (

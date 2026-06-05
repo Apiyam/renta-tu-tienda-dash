@@ -7,7 +7,7 @@ import {
     ModalDialog,
     Stack,
 } from '@mui/joy';
-import { IService } from '../../../types/interfaces';
+import { IService } from 'types/interfaces';
 import ProductFormContent from './ProductFormContent';
 
 interface ProductFormProps {

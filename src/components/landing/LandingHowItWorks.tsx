@@ -1,6 +1,6 @@
 import { Box, Sheet, Typography } from '@mui/joy';
-import { howItWorksSection, steps } from '../constants';
-import { landingColors, landingFonts } from '../theme';
+import { howItWorksSection, steps } from './constants';
+import { landingColors, landingFonts } from './theme';
 
 export function LandingHowItWorks() {
   return (

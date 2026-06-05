@@ -1,5 +1,5 @@
-import ApiyamCardLayout from './components/ApiyamLayout';
-import MyColorPreferences from './components/MyColorPreferences';
+import ApiyamCardLayout from 'components/clientes/ApiyamLayout';
+import MyColorPreferences from 'components/clientes/MyColorPreferences';
 
 export default function ColorPreferencesPage() {
   return (

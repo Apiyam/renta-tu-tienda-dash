@@ -1,6 +1,6 @@
 import { Accordion, AccordionDetails, AccordionGroup, AccordionSummary, Box, Sheet, Typography } from '@mui/joy';
-import { faqs } from '../constants';
-import { landingColors, landingFonts } from '../theme';
+import { faqs } from './constants';
+import { landingColors, landingFonts } from './theme';
 
 export function LandingFaq() {
   return (

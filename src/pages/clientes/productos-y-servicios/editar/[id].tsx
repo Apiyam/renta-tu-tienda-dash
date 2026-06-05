@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router';
-import ApiyamCardLayout from '../../components/ApiyamLayout';
-import ProductFormPage from '../../components/ProductFormPage';
-import LoadingInformation from '../../components/LoadingInformation';
+import ApiyamCardLayout from 'components/clientes/ApiyamLayout';
+import ProductFormPage from 'components/clientes/ProductFormPage';
+import LoadingInformation from 'components/clientes/LoadingInformation';
 
 export default function ProductEditPage() {
     const router = useRouter();

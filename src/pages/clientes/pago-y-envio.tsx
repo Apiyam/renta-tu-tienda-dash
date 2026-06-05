@@ -1,5 +1,5 @@
-import ApiyamCardLayout from './components/ApiyamLayout';
-import MyStoreCheckoutSettings from './components/MyStoreCheckoutSettings';
+import ApiyamCardLayout from 'components/clientes/ApiyamLayout';
+import MyStoreCheckoutSettings from 'components/clientes/MyStoreCheckoutSettings';
 
 export default function StoreCheckoutSettingsPage() {
   return (

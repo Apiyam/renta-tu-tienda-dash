@@ -17,7 +17,7 @@ import {
     Stack,
     Textarea
 } from '@mui/joy';
-import { IService } from '../../../types/interfaces';
+import { IService } from 'types/interfaces';
 import { uploadFile } from 'lib/uploadFile';
 import { useBusiness } from 'hooks/useBusiness';
 import { insertAndReturn, updateOne } from 'lib/supabase';

@@ -1,7 +1,7 @@
 import { Box, Sheet, Typography } from '@mui/joy';
 import Check from '@mui/icons-material/Check';
-import { editorialSection, editorialStories, pillars } from '../constants';
-import { landingColors, landingFonts } from '../theme';
+import { editorialSection, editorialStories, pillars } from './constants';
+import { landingColors, landingFonts } from './theme';
 
 export function LandingEditorial() {
   return (

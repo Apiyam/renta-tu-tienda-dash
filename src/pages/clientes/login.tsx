@@ -6,7 +6,7 @@ import Typography from '@mui/joy/Typography';
 import Stack from '@mui/joy/Stack';
 import { SignIn } from '@clerk/nextjs';
 import { useUser } from '@clerk/nextjs';
-import RedirectionInDashboard from './components/RedirectionToLogin';
+import RedirectionInDashboard from 'components/clientes/RedirectionToLogin';
 
 export default function ApiyamLoginClients() {
   const {user} = useUser();

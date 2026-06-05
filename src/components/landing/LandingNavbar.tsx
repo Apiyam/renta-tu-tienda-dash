@@ -3,8 +3,8 @@ import { Box, Button, IconButton, Sheet, Typography } from '@mui/joy';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { useState } from 'react';
-import { BRAND_NAME } from '../constants';
-import { landingColors, landingFonts } from '../theme';
+import { BRAND_NAME } from './constants';
+import { landingColors, landingFonts } from './theme';
 
 const navLinks = [
   { label: 'Historias', href: '#beneficios' },

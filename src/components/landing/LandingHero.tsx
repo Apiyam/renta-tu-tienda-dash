@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { Box, Button, Sheet, Typography } from '@mui/joy';
 import ArrowForward from '@mui/icons-material/ArrowForward';
-import { hero, landingPhotos } from '../constants';
-import { landingColors, landingFonts } from '../theme';
+import { hero, landingPhotos } from './constants';
+import { landingColors, landingFonts } from './theme';
 
 export function LandingHero() {
   return (

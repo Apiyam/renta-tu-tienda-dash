@@ -1,5 +1,5 @@
-import ApiyamCardLayout from './components/ApiyamLayout';
-import GalleryImages from './components/GalleryImages';
+import ApiyamCardLayout from 'components/clientes/ApiyamLayout';
+import GalleryImages from 'components/clientes/GalleryImages';
 
 export default function GalleryImagesPage() {
     return (

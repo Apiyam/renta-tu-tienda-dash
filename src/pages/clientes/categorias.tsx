@@ -1,5 +1,5 @@
-import ApiyamCardLayout from './components/ApiyamLayout';
-import MyCategories from './components/MyCategories';
+import ApiyamCardLayout from 'components/clientes/ApiyamLayout';
+import MyCategories from 'components/clientes/MyCategories';
 
 export default function CategoriesPage() {
   return (

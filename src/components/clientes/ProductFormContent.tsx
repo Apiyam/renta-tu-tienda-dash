@@ -16,7 +16,7 @@ import {
     Box,
 } from '@mui/joy';
 import { AutoAwesome, LightbulbCircleOutlined } from '@mui/icons-material';
-import { ICategory, IService, ISubcategory } from '../../../types/interfaces';
+import { ICategory, IService, ISubcategory } from 'types/interfaces';
 import { uploadFile } from 'lib/uploadFile';
 import { useBusiness } from 'hooks/useBusiness';
 import { insertAndReturn, query, updateOne } from 'lib/supabase';

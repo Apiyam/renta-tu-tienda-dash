@@ -1,5 +1,5 @@
-import ApiyamCardLayout from './components/ApiyamLayout';
-import MyProductsAndServices from './components/MyProductsAndServices';
+import ApiyamCardLayout from 'components/clientes/ApiyamLayout';
+import MyProductsAndServices from 'components/clientes/MyProductsAndServices';
 
 export default function MyProductsAndServicesPage() {
     return (

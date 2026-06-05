@@ -1,5 +1,5 @@
-import ApiyamCardLayout from './components/ApiyamLayout';
-import MySales from './components/MySales';
+import ApiyamCardLayout from 'components/clientes/ApiyamLayout';
+import MySales from 'components/clientes/MySales';
 
 export default function SalesPage() {
   return (
