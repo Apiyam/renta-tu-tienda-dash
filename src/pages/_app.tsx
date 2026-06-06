@@ -13,8 +13,8 @@ import RedirectionToLogin from 'components/clientes/RedirectionToLogin';
 import { esES } from '@clerk/localizations';
 import { query, queryOne } from 'lib/supabase';
 import FullLoad from 'components/commons/FullLoad';
-import LandingPage from 'pages/landing/LandingPage';
 import { DEFAULT_CONFIG } from 'components/commons/constants';
+import { isAdminRoute } from 'lib/adminRoutes';
 
 const customTheme = (config: IConfig) => extendTheme({
   fontFamily: {
@@ -509,8 +509,7 @@ function SagaApp({ Component, pageProps, router }: AppProps) {
   );
   const [companyInfo, setCompanyInfo] = useState<CompanyData | null>(null);
 
-  const isAdminRoute = useMemo(() => router.pathname.startsWith('/clientes'), [router.pathname]);
-  const isHome = useMemo(() => router.pathname === '/', [router.pathname]);
+  const isAdminRoutePath = useMemo(() => isAdminRoute(router.pathname), [router.pathname]);
   const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
 
@@ -534,15 +533,12 @@ function SagaApp({ Component, pageProps, router }: AppProps) {
         setIsLoading(false);
       }
     }
-    if (!isAdminRoute && typeof router.query.company === 'string') {
+    if (!isAdminRoutePath && typeof router.query.company === 'string') {
       fetchCompany();
     }
-  }, [router.query.company, isAdminRoute]);
+  }, [router.query.company, isAdminRoutePath]);
 
-  console.log(isAdminRoute);
-
-  if (isHome) return <LandingPage />;
-  if (isAdminRoute) return renderAdminApp();
+  if (isAdminRoutePath) return renderAdminApp();
   if (!companyInfo) return renderNoCompany();
   if (isLoading) return <FullLoad />; 
     return renderCompanyApp();

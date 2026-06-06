@@ -9,9 +9,9 @@ const RedirectionInDashboard = () => {
   useEffect(() => {
     if (user) {
       console.log(user);
-      router.push('/clientes/mi-negocio');
+      router.push('/mi-negocio');
     } else {
-      router.push('/clientes/login');
+      router.push('/');
     }
   }, [router, user]);
 

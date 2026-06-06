@@ -28,7 +28,7 @@ import { useState } from 'react';
 import { useBusiness } from 'hooks/useBusiness';
 import HelpCenterModal from './HelpCenterModal';
 
-const baseUrl = "/clientes";
+const baseUrl = "";
 
 function Toggler({
   defaultExpanded = false,
@@ -123,9 +123,9 @@ export default function Sidebar() {
       />
       <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
         <IconButton variant="soft" color="primary" size="sm">
-          <img src="/logo.PNG" alt="Apiyam" width="30" height="30" />
+          <img src="/logo.png" alt="Apiyam" width="30" height="30" />
         </IconButton>
-        <Typography level="title-lg">Apiyam - digital</Typography>
+        <Typography level="title-lg">Apiyam - Renta tu tienda</Typography>
       </Box>
       
       <HelpCenterModal open={helpOpen} onClose={() => setHelpOpen(false)} />

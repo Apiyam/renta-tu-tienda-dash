@@ -1,4 +1,4 @@
-export const PRODUCTS_LIST_PATH = '/clientes/productos-y-servicios';
+export const PRODUCTS_LIST_PATH = '/productos-y-servicios';
 
 export function productNewPath() {
     return `${PRODUCTS_LIST_PATH}/nuevo`;
