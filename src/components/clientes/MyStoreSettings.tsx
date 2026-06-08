@@ -24,6 +24,7 @@ import {
     categoryValueFromId,
     parseCatalogFromConfig,
 } from 'utils/catalogConstants';
+import { sortByCatalogPriority } from 'utils/catalogOrder';
 import LoadingInformation from './LoadingInformation';
 
 export default function MyStoreSettings() {
@@ -40,7 +41,9 @@ export default function MyStoreSettings() {
             if (!business?.id) return;
             setLoading(true);
             const cats = ((await query('category', 'business_id', business.id)) || []) as ICategory[];
-            setCategories(cats.filter((c) => c.is_active !== false).sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)));
+            setCategories(
+                sortByCatalogPriority(cats.filter((c) => c.is_active !== false)),
+            );
 
             const mergedConfig = { ...DEFAULT_CONFIG, ...(business.config || {}) };
             const catalog = parseCatalogFromConfig(mergedConfig);

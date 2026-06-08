@@ -16,12 +16,14 @@ import {
   Table,
   Typography,
 } from "@mui/joy";
-import { AddRounded, DeleteRounded, EditRounded } from "@mui/icons-material";
+import { AddRounded, ArrowDownwardRounded, ArrowUpwardRounded, DeleteRounded, EditRounded } from "@mui/icons-material";
 import { useBusiness } from "hooks/useBusiness";
 import LoadingInformation from "./LoadingInformation";
 import ConfirmationDialog from "./ConfirmationDialog";
+import CategoryPriorityList from "./CategoryPriorityList";
 import { deleteOne, insertAndReturn, query, updateOne } from "lib/supabase";
 import type { ICategory, ISubcategory } from "types/interfaces";
+import { assignCatalogPriority, sortByCatalogPriority } from "utils/catalogOrder";
 
 const slugify = (s: string) =>
   s
@@ -55,6 +57,12 @@ export default function MyCategories() {
   const [deleteTarget, setDeleteTarget] = useState<
     { mode: Mode; id: number } | null
   >(null);
+  const [savingOrder, setSavingOrder] = useState(false);
+
+  const orderedCategories = useMemo(
+    () => sortByCatalogPriority(categories),
+    [categories],
+  );
 
   const parentCategory = useMemo(
     () => categories.find((c) => c.id === parentCategoryId) || null,
@@ -138,6 +146,60 @@ export default function MyCategories() {
     setOpenConfirm(false);
   };
 
+  const persistCategoryOrder = async (nextItems: ICategory[]) => {
+    const withOrder = assignCatalogPriority(nextItems);
+    setSavingOrder(true);
+    try {
+      await Promise.all(
+        withOrder.map((category) =>
+          updateOne("category", category.id, { sort_order: category.sort_order }),
+        ),
+      );
+      setCategories((prev) =>
+        prev.map((category) => {
+          const updated = withOrder.find((item) => item.id === category.id);
+          return updated ? { ...category, sort_order: updated.sort_order } : category;
+        }),
+      );
+    } finally {
+      setSavingOrder(false);
+    }
+  };
+
+  const persistSubcategoryOrder = async (siblings: ISubcategory[]) => {
+    const withOrder = assignCatalogPriority(siblings);
+    setSavingOrder(true);
+    try {
+      await Promise.all(
+        withOrder.map((subcategory) =>
+          updateOne("subcategory", subcategory.id, { sort_order: subcategory.sort_order }),
+        ),
+      );
+      setSubcategories((prev) =>
+        prev.map((subcategory) => {
+          const updated = withOrder.find((item) => item.id === subcategory.id);
+          return updated ? { ...subcategory, sort_order: updated.sort_order } : subcategory;
+        }),
+      );
+    } finally {
+      setSavingOrder(false);
+    }
+  };
+
+  const moveSubcategory = async (subcategory: ISubcategory, direction: -1 | 1) => {
+    const siblings = sortByCatalogPriority(
+      subcategories.filter((item) => item.category_id === subcategory.category_id),
+    );
+    const index = siblings.findIndex((item) => item.id === subcategory.id);
+    const target = index + direction;
+    if (index < 0 || target < 0 || target >= siblings.length) return;
+
+    const reordered = [...siblings];
+    const [moved] = reordered.splice(index, 1);
+    reordered.splice(target, 0, moved);
+    await persistSubcategoryOrder(reordered);
+  };
+
   const save = async () => {
     const slug = slugify(name);
     if (!name.trim() || !slug) return;
@@ -154,11 +216,16 @@ export default function MyCategories() {
           setCategories(categories.map((c) => (c.id === updated.id ? updated : c)));
         }
       } else {
+        const nextOrder =
+          orderedCategories.length > 0
+            ? Math.max(...orderedCategories.map((item) => item.sort_order ?? -1)) + 1
+            : 0;
         const created = await insertAndReturn("category", {
           business_id: business.id,
           name,
           slug,
           description,
+          sort_order: nextOrder,
         });
         if (created) setCategories([...categories, created]);
       }
@@ -180,12 +247,19 @@ export default function MyCategories() {
           );
         }
       } else {
+        const siblings = subcategories.filter((item) => item.category_id === category_id);
+        const orderedSiblings = sortByCatalogPriority(siblings);
+        const nextOrder =
+          orderedSiblings.length > 0
+            ? Math.max(...orderedSiblings.map((item) => item.sort_order ?? -1)) + 1
+            : 0;
         const created = await insertAndReturn("subcategory", {
           business_id: business.id,
           category_id,
           name,
           slug,
           description,
+          sort_order: nextOrder,
         });
         if (created) setSubcategories([...subcategories, created]);
       }
@@ -196,6 +270,29 @@ export default function MyCategories() {
 
   return (
     <Stack spacing={2}>
+      <Card>
+        <Box sx={{ mb: 1 }}>
+          <Typography level="title-md">Prioridad de categorías</Typography>
+          <Typography level="body-sm">
+            Arrastra para definir el orden en el catálogo. Si no estableces prioridad, se
+            ordenan alfabéticamente.
+          </Typography>
+        </Box>
+        <Divider sx={{ mb: 2 }} />
+        <CategoryPriorityList
+          items={orderedCategories}
+          emptyLabel="Crea categorías para definir su orden."
+          onReorder={(nextItems) => {
+            void persistCategoryOrder(nextItems as ICategory[]);
+          }}
+        />
+        {savingOrder ? (
+          <Typography level="body-xs" sx={{ mt: 1.5, color: "text.tertiary" }}>
+            Guardando orden...
+          </Typography>
+        ) : null}
+      </Card>
+
       <Card>
         <Box
           sx={{
@@ -255,17 +352,19 @@ export default function MyCategories() {
                 <th>Slug</th>
                 <th>Padre</th>
                 <th>Descripción</th>
+                <th>Prioridad</th>
                 <th>Acciones</th>
               </tr>
             </thead>
             <tbody>
-              {categories.map((c) => (
+              {orderedCategories.map((c) => (
                 <tr key={`cat-${c.id}`}>
                   <td>Categoría</td>
                   <td>{c.name}</td>
                   <td>{c.slug}</td>
                   <td>-</td>
                   <td>{c.description || ""}</td>
+                  <td>-</td>
                   <td>
                     <IconButton
                       sx={{ mr: 1 }}
@@ -293,13 +392,40 @@ export default function MyCategories() {
                   </td>
                 </tr>
               ))}
-              {subcategories.map((s) => (
+              {subcategories.map((s) => {
+                const siblings = sortByCatalogPriority(
+                  subcategories.filter((item) => item.category_id === s.category_id),
+                );
+                const siblingIndex = siblings.findIndex((item) => item.id === s.id);
+                return (
                 <tr key={`sub-${s.id}`}>
                   <td>Subcategoría</td>
                   <td>{s.name}</td>
                   <td>{s.slug}</td>
                   <td>{categories.find((c) => c.id === s.category_id)?.name || "-"}</td>
                   <td>{s.description || ""}</td>
+                  <td>
+                    <Stack direction="row" spacing={0.5}>
+                      <IconButton
+                        size="sm"
+                        variant="soft"
+                        color="neutral"
+                        disabled={savingOrder || siblingIndex <= 0}
+                        onClick={() => void moveSubcategory(s, -1)}
+                      >
+                        <ArrowUpwardRounded fontSize="small" />
+                      </IconButton>
+                      <IconButton
+                        size="sm"
+                        variant="soft"
+                        color="neutral"
+                        disabled={savingOrder || siblingIndex >= siblings.length - 1}
+                        onClick={() => void moveSubcategory(s, 1)}
+                      >
+                        <ArrowDownwardRounded fontSize="small" />
+                      </IconButton>
+                    </Stack>
+                  </td>
                   <td>
                     <IconButton
                       sx={{ mr: 1 }}
@@ -318,7 +444,8 @@ export default function MyCategories() {
                     </IconButton>
                   </td>
                 </tr>
-              ))}
+              );
+              })}
             </tbody>
           </Table>
         </Sheet>
