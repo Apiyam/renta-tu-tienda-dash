@@ -53,6 +53,14 @@ export interface IHeaderConfig {
     showTagline?: boolean;
 }
 
+export type CatalogSortOption = 'default' | 'name_asc' | 'price_asc' | 'price_desc';
+
+export interface ICatalogSettings {
+    /** null = todos, -1 = destacados, >0 = id de categoría */
+    defaultCategoryId?: number | null | 'all' | 'featured';
+    defaultSort?: CatalogSortOption;
+}
+
 export type IConfig = {
     primaryColor: string;
     level1: string;
@@ -70,6 +78,7 @@ export type IConfig = {
     /** Color de fondo sólido del catálogo (tiendita) */
     pageBackgroundColor?: string;
     header?: IHeaderConfig;
+    catalog?: ICatalogSettings;
 }
 
 export type ISocial = {

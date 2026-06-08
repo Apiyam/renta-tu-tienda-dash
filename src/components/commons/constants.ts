@@ -13,6 +13,10 @@ export const DEFAULT_CONFIG: IConfig = {
     "cartButtonColor": "#0f4671",
     "showWhatsAppNav": false,
     "pageBackgroundColor": "#ffffff",
+    "catalog": {
+        "defaultCategoryId": "featured",
+        "defaultSort": "price_asc",
+    },
   }
 
 export const DEFAULT_COMPANY: ICompany = {

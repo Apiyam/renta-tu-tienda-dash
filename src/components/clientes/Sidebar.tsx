@@ -197,6 +197,10 @@ export default function Sidebar() {
                 <ListItem>
                   <ListItemButton component="a" href={baseUrl + "/pago-y-envio"}>Pago y envío</ListItemButton>
                 </ListItem>
+
+                <ListItem>
+                  <ListItemButton component="a" href={baseUrl + "/ajustes-de-tienda"}>Ajustes de tienda</ListItemButton>
+                </ListItem>
                 
                 <ListItem>
                   <ListItemButton component="a" href={baseUrl + "/ubicaciones"}>Ubicaciones</ListItemButton>

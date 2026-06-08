@@ -27,7 +27,7 @@ export const PAYMENT_METHOD_OPTIONS: {
     },
 ];
 
-export const DEFAULT_SHIPPING_METHOD = 'Por cotizar';
+export const DEFAULT_SHIPPING_METHOD = 'Envío nacional';
 
 export function paymentMethodLabel(type: PaymentMethodType): string {
     return PAYMENT_METHOD_OPTIONS.find((o) => o.type === type)?.label ?? type;

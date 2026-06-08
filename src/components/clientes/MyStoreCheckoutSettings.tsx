@@ -267,7 +267,7 @@ export default function MyStoreCheckoutSettings() {
                 </Stack>
                 <Typography level="body-sm" sx={{ mb: 2 }}>
                     Define tus opciones de envío. Puedes agregar un costo que se sumará al total del pedido.
-                    El predeterminado es &quot;Por cotizar&quot; (costo $0).
+                    El predeterminado es &quot;Envío nacional&quot; (costo $0, se confirma con el cliente).
                 </Typography>
                 <Divider sx={{ mb: 2 }} />
                 <Stack spacing={1.5}>

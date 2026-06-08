@@ -272,10 +272,15 @@ export default function SaleOrderDetailModal({
                             <Stack spacing={0.5}>
                                 <Typography level="body-sm">
                                     <strong>Envío:</strong>{' '}
-                                    {sale.shipping_method_name || 'Por cotizar'}
+                                    {sale.shipping_method_name || 'Envío nacional'}
                                     {Number(sale.shipping_cost) > 0 &&
                                         ` (+${convertToFormatMoney(Number(sale.shipping_cost))})`}
                                 </Typography>
+                                {sale.notes?.trim() ? (
+                                    <Typography level="body-sm">
+                                        <strong>Dirección:</strong> {sale.notes.trim()}
+                                    </Typography>
+                                ) : null}
                                 <Typography level="body-sm">
                                     <strong>Pago:</strong> {paymentLabel}
                                 </Typography>
