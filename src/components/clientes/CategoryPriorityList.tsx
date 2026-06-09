@@ -4,7 +4,7 @@ import { DragIndicator } from '@mui/icons-material';
 import { reorderList } from 'utils/catalogOrder';
 
 export interface PriorityItem {
-    id: number;
+    id: string | number;
     name: string;
     sort_order?: number | null;
 }

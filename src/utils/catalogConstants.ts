@@ -32,10 +32,12 @@ export function categoryIdFromValue(value: string): number | null {
 export function parseCatalogFromConfig(config: unknown): {
     defaultCategoryId: number | null;
     defaultSort: CatalogSortOption;
+    categoryMenuOrder: string[] | null;
 } {
     const fallback = {
         defaultCategoryId: FEATURED_CATEGORY_ID as number | null,
         defaultSort: 'price_asc' as CatalogSortOption,
+        categoryMenuOrder: null as string[] | null,
     };
 
     if (!config || typeof config !== 'object') return fallback;
@@ -57,5 +59,12 @@ export function parseCatalogFromConfig(config: unknown): {
     const sort = String(catalog.defaultSort || 'price_asc') as CatalogSortOption;
     const defaultSort = CATALOG_SORT_OPTIONS.some((o) => o.value === sort) ? sort : 'price_asc';
 
-    return { defaultCategoryId, defaultSort };
+    let categoryMenuOrder: string[] | null = null;
+    if (Array.isArray(catalog.categoryMenuOrder)) {
+        categoryMenuOrder = catalog.categoryMenuOrder.filter(
+            (item): item is string => typeof item === 'string' && item.trim().length > 0,
+        );
+    }
+
+    return { defaultCategoryId, defaultSort, categoryMenuOrder };
 }

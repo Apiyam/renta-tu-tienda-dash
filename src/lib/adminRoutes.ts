@@ -9,6 +9,7 @@ const ADMIN_PREFIXES = [
   '/personalizacion-de-cuestionarios',
   '/personalizacion-de-tienda',
   '/pago-y-envio',
+  '/ajustes-de-tienda',
   '/galeria-de-imagenes',
   '/cuestionario-calidad-servicio',
   '/contacto',

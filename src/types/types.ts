@@ -59,6 +59,8 @@ export interface ICatalogSettings {
     /** null = todos, -1 = destacados, >0 = id de categoría */
     defaultCategoryId?: number | null | 'all' | 'featured';
     defaultSort?: CatalogSortOption;
+    /** Orden del menú: 'featured', 'all', 'cat-{id}' */
+    categoryMenuOrder?: string[];
 }
 
 export type IConfig = {
