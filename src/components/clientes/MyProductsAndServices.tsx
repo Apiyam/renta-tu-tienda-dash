@@ -25,7 +25,7 @@ import { convertToFormatMoney } from 'utils/Utils';
 import ConfirmationDialog from './ConfirmationDialog';
 import TablePagination, { DEFAULT_PAGE_SIZE } from './TablePagination';
 import { clampPage, paginateSlice } from 'utils/tablePagination';
-import { deleteOne, query } from 'lib/supabase';
+import { deleteOne, query, queryOne } from 'lib/supabase';
 import { useIsMobileProductForm } from 'hooks/useIsMobileProductForm';
 import { productEditPath, productNewPath } from 'utils/productFormRoutes';
 
@@ -141,13 +141,28 @@ export default function MyProductsAndServices() {
     setOpenModal(true);
   };
 
-  const openEdit = (service: IService) => {
+  const openEdit = async (service: IService) => {
     if (isMobileForm) {
       router.push(productEditPath(service.id));
       return;
     }
     setProductToEdit(service);
     setOpenModal(true);
+    const row = await queryOne('service', 'id', String(service.id));
+    if (row) {
+      setProductToEdit({
+        ...service,
+        ...row,
+        category_id:
+          row.category_id == null || row.category_id === ''
+            ? null
+            : Number(row.category_id),
+        subcategory_id:
+          row.subcategory_id == null || row.subcategory_id === ''
+            ? null
+            : Number(row.subcategory_id),
+      } as IService);
+    }
   };
 
   return (
