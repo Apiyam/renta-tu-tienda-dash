@@ -43,6 +43,19 @@ export const defaultProduct: IService = {
     is_unlimited_stock: false,
 };
 
+const toNullableId = (value: unknown): number | null => {
+    if (value == null || value === '') return null;
+    const n = Number(value);
+    return Number.isFinite(n) ? n : null;
+};
+
+const normalizeProductIds = (product: IService): IService => ({
+    ...defaultProduct,
+    ...product,
+    category_id: toNullableId(product.category_id),
+    subcategory_id: toNullableId(product.subcategory_id),
+});
+
 export interface ProductFormContentProps {
     product: IService | null;
     active: boolean;
@@ -129,7 +142,7 @@ export default function ProductFormContent({
 
     useEffect(() => {
         if (product) {
-            const merged = { ...defaultProduct, ...product };
+            const merged = normalizeProductIds(product);
             setProductData(merged);
             setProductImages(getProductImages(merged));
             setIsFeatured(isProductFeatured(merged.metadata));
@@ -146,8 +159,16 @@ export default function ProductFormContent({
             setIsLoadingCatalog(true);
             const cats = (await query('category', 'business_id', business.id)) || [];
             const subs = (await query('subcategory', 'business_id', business.id)) || [];
-            setCategories(cats);
-            setSubcategories(subs);
+            setCategories(
+                cats.map((c: ICategory) => ({ ...c, id: toNullableId(c.id) as number })),
+            );
+            setSubcategories(
+                subs.map((s: ISubcategory) => ({
+                    ...s,
+                    id: toNullableId(s.id) as number,
+                    category_id: toNullableId(s.category_id) as number,
+                })),
+            );
             setIsLoadingCatalog(false);
         };
         loadCatalog();
@@ -321,51 +342,69 @@ export default function ProductFormContent({
                 >
                     <FormControl sx={{ flex: 1 }}>
                         <FormLabel>Categoría</FormLabel>
-                        <Select
-                            value={(productData.category_id ?? null) as number | null}
-                            onChange={(_, value) => {
-                                const categoryId = (value as number | null) ?? null;
-                                setProductData((prev) => ({
-                                    ...prev,
-                                    category_id: categoryId,
-                                    subcategory_id: null,
-                                }));
-                            }}
-                            placeholder={
-                                categories.length ? 'Selecciona' : 'Crea una categoría primero'
-                            }
-                        >
-                            <Option value={null as unknown as number}>Sin categoría</Option>
-                            {categories.map((c) => (
-                                <Option key={c.id} value={c.id as number}>
-                                    {c.name}
-                                </Option>
-                            ))}
-                        </Select>
+                        {isLoadingCatalog ? (
+                            <CircularProgress size="sm" />
+                        ) : (
+                            <Select
+                                value={productData.category_id}
+                                onChange={(_, value) => {
+                                    const categoryId = toNullableId(value);
+                                    setProductData((prev) => {
+                                        if (categoryId === prev.category_id) return prev;
+                                        return {
+                                            ...prev,
+                                            category_id: categoryId,
+                                            subcategory_id: null,
+                                        };
+                                    });
+                                }}
+                                placeholder={
+                                    categories.length
+                                        ? 'Selecciona'
+                                        : 'Crea una categoría primero'
+                                }
+                            >
+                                <Option value={null}>Sin categoría</Option>
+                                {categories.map((c) => (
+                                    <Option key={c.id} value={c.id}>
+                                        {c.name}
+                                    </Option>
+                                ))}
+                            </Select>
+                        )}
                     </FormControl>
 
                     <FormControl sx={{ flex: 1 }}>
                         <FormLabel>Subcategoría</FormLabel>
-                        <Select
-                            value={(productData.subcategory_id ?? null) as number | null}
-                            onChange={(_, value) =>
-                                setProductData((prev) => ({
-                                    ...prev,
-                                    subcategory_id: (value as number | null) ?? null,
-                                }))
-                            }
-                            placeholder="Selecciona"
-                            disabled={!productData.category_id}
-                        >
-                            <Option value={null as unknown as number}>Sin subcategoría</Option>
-                            {subcategories
-                                .filter((s) => s.category_id === productData.category_id)
-                                .map((s) => (
-                                    <Option key={s.id} value={s.id as number}>
-                                        {s.name}
-                                    </Option>
-                                ))}
-                        </Select>
+                        {isLoadingCatalog ? (
+                            <CircularProgress size="sm" />
+                        ) : (
+                            <Select
+                                key={`subcategory-${productData.category_id ?? 'none'}`}
+                                value={productData.subcategory_id}
+                                onChange={(_, value) => {
+                                    const subcategoryId = toNullableId(value);
+                                    setProductData((prev) => {
+                                        if (subcategoryId === prev.subcategory_id) return prev;
+                                        return {
+                                            ...prev,
+                                            subcategory_id: subcategoryId,
+                                        };
+                                    });
+                                }}
+                                placeholder="Selecciona"
+                                disabled={!productData.category_id}
+                            >
+                                <Option value={null}>Sin subcategoría</Option>
+                                {subcategories
+                                    .filter((s) => s.category_id === productData.category_id)
+                                    .map((s) => (
+                                        <Option key={s.id} value={s.id}>
+                                            {s.name}
+                                        </Option>
+                                    ))}
+                            </Select>
+                        )}
                     </FormControl>
                 </Stack>
             </Section>
