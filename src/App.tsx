@@ -1,5 +1,4 @@
 import './App.css';
-import CompanyPage from './pages/company/CompanyPage';
 const companyData = {
   "name": "SAGA tours",
   "logo": "https://scontent.fcvj4-1.fna.fbcdn.net/v/t39.30808-6/299531721_448408783969643_6496318911427299948_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeHpLWPBiodI7mI9Z6RB6WvN2U6dJU5wZxnZTp0lTnBnGTFV-BkAPVyEoTQJNPIGyWU68wNV3p6a1m_OTUaJy8P_&_nc_ohc=Z1GH3NNB_EYQ7kNvgEw04ZU&_nc_oc=AdhwBDcL6yhja_b1bnUR6IWr4vtEi-dVersUQTRZDpeFjsLRXCDungdIbiLuqq99jcJfn7EDvN-t6Xt2P-uAsiNK&_nc_zt=23&_nc_ht=scontent.fcvj4-1.fna&_nc_gid=A7ZVHPffxxRXmZxElKn1PVb&oh=00_AYA_cgMgIFuO3-xKZ8gNQCyFr_rufn_Er5rGLMi-ffODLw&oe=67B35AD8",
